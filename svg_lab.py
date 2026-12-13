@@ -25,10 +25,8 @@ yellowgreen
 """.split())
 
 
-def number(label, positive=False, default=None):
-    hint = f" [{default}]" if default is not None else ""
-    raw = input(label + hint + ": ").strip()
-    value = float(default if default is not None and not raw else raw)
+def number(label, positive=False):
+    value = float(input(label + ": "))
     if not math.isfinite(value) or positive and value <= 0:
         raise ValueError("Введите конечное число" + (" больше нуля." if positive else "."))
     return value
@@ -41,15 +39,14 @@ def integer(label, minimum=1):
     return value
 
 
-def color(label, allow_none=False, named=False, default=None):
+def color(label, allow_none=False, named=False):
     formats = ["#RRGGBB"]
     if named:
         formats.append("имя цвета")
     if allow_none:
         formats.append("none")
     hint = " или ".join(formats)
-    fallback = f" [{default}]" if default else ""
-    value = input(f"{label} ({hint}){fallback}: ").strip().lower() or default
+    value = input(f"{label} ({hint}): ").strip().lower()
     if value and (re.fullmatch(r"#[0-9a-f]{6}", value) or
                   named and value in NAMED_COLORS or allow_none and value == "none"):
         return value
@@ -141,45 +138,18 @@ def gradient(svg):
     ET.SubElement(svg, "rect", width="100%", height="100%", fill="url(#grad)")
 
 
-def board(svg):
-    cell = integer("Размер клетки")
-    colors = [color("Первый цвет", named=True, default="#000000"),
-              color("Второй цвет", named=True, default="#ffffff")]
-    if choice("Инверсия", ("да", "нет")) == "да":
-        colors.reverse()
-    for row, y in enumerate(range(0, int(svg.get("height")), cell)):
-        for col, x in enumerate(range(0, int(svg.get("width")), cell)):
-            ET.SubElement(svg, "rect", x=str(x), y=str(y), width=str(cell),
-                          height=str(cell), fill=colors[(row + col) % 2])
-
-
-def radial(svg):
-    radius = number("Радиус", True)
-    cx = number("Центр x", default=int(svg.get("width")) / 2)
-    cy = number("Центр y", default=int(svg.get("height")) / 2)
-    center = color("Цвет центра", named=True, default="#ffffff")
-    edge = color("Цвет на границе", named=True, default="#000000")
-    background = color("Цвет фона", named=True, default="#000000")
-    defs = ET.SubElement(svg, "defs")
-    paint = ET.SubElement(defs, "radialGradient", id="rad", cx="50%", cy="50%", r="50%")
-    for offset, shade in (("0%", center), ("100%", edge)):
-        ET.SubElement(paint, "stop", offset=offset, attrib={"stop-color": shade})
-    ET.SubElement(svg, "rect", width="100%", height="100%", fill=background)
-    ET.SubElement(svg, "circle", cx=str(cx), cy=str(cy), r=str(radius), fill="url(#rad)")
-
-
 def main():
-    actions = {"1": square, "2": nested, "3": line, "4": gradient, "5": board, "6": radial}
+    actions = {"1": square, "2": nested, "3": line, "4": gradient}
     while True:
         print("\n=== Генератор SVG ===\n1. Квадрат\n2. Вложенные квадраты"
               "\n3. Отрезок или ломаная\n4. Вариант 1 — градиентная заливка"
-              "\n5. Вариант 2 — шахматная доска\n6. Вариант 3 — круг с радиальным градиентом\n0. Выход")
+              "\n0. Выход")
         try:
             command = input("Выберите пункт: ").strip()
             if command == "0":
                 return
             if command not in actions:
-                print("Введите номер пункта от 0 до 6.")
+                print("Введите номер пункта от 0 до 4.")
                 continue
             width = integer("Ширина холста")
             height = integer("Высота холста")
