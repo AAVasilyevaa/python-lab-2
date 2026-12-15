@@ -1,2 +1,19 @@
-<?xml version='1.0' encoding='utf-8'?>
-<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256"><defs><linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop stop-color="#184689" offset="0%" /><stop stop-color="#efae61" offset="100%" /></linearGradient></defs><rect width="100%" height="100%" fill="url(#grad)" /></svg>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="ocean" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0" stop-color="#142553" stop-opacity="1"/>
+      <stop offset="0.37" stop-color="#0759BF" stop-opacity="1"/>
+      <stop offset="0.72" stop-color="#18BBA2" stop-opacity="1"/>
+      <stop offset="1" stop-color="#FAD36C" stop-opacity="1"/>
+    </linearGradient>
+  </defs>
+  <g transform="matrix(0.94 0.12 -0.12 0.94 60 -30)">
+    <path fill="url(#ocean)" stroke="white" stroke-width="2.73333333333333" opacity="0.83" transform="rotate(0 400 300)" d="M 400 344.28 C 178.6 238.5 306.52 54 400 54 C 493.48 54 621.4 238.5 400 344.28 Z"/>
+    <path fill="url(#ocean)" stroke="white" stroke-width="2.73333333333333" opacity="0.83" transform="rotate(60 400 300)" d="M 400 344.28 C 178.6 238.5 306.52 54 400 54 C 493.48 54 621.4 238.5 400 344.28 Z"/>
+    <path fill="url(#ocean)" stroke="white" stroke-width="2.73333333333333" opacity="0.83" transform="rotate(120 400 300)" d="M 400 344.28 C 178.6 238.5 306.52 54 400 54 C 493.48 54 621.4 238.5 400 344.28 Z"/>
+    <path fill="url(#ocean)" stroke="white" stroke-width="2.73333333333333" opacity="0.83" transform="rotate(180 400 300)" d="M 400 344.28 C 178.6 238.5 306.52 54 400 54 C 493.48 54 621.4 238.5 400 344.28 Z"/>
+    <path fill="url(#ocean)" stroke="white" stroke-width="2.73333333333333" opacity="0.83" transform="rotate(240 400 300)" d="M 400 344.28 C 178.6 238.5 306.52 54 400 54 C 493.48 54 621.4 238.5 400 344.28 Z"/>
+    <path fill="url(#ocean)" stroke="white" stroke-width="2.73333333333333" opacity="0.83" transform="rotate(300 400 300)" d="M 400 344.28 C 178.6 238.5 306.52 54 400 54 C 493.48 54 621.4 238.5 400 344.28 Z"/>
+  </g>
+</svg>

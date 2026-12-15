@@ -1,2 +1,26 @@
-<?xml version='1.0' encoding='utf-8'?>
-<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256"><rect stroke-width="4.0" x="20.0" y="20.0" width="216.0" height="216.0" stroke="#184689" fill="none" /><rect stroke-width="4.0" x="33.0" y="33.0" width="190.0" height="190.0" stroke="#374c80" fill="none" /><rect stroke-width="4.0" x="46.0" y="46.0" width="164.0" height="164.0" stroke="#555276" fill="none" /><rect stroke-width="4.0" x="59.0" y="59.0" width="138.0" height="138.0" stroke="#74586d" fill="none" /><rect stroke-width="4.0" x="72.0" y="72.0" width="112.0" height="112.0" stroke="#925e64" fill="none" /><rect stroke-width="4.0" x="85.0" y="85.0" width="86.0" height="86.0" stroke="#b1645b" fill="none" /><rect stroke-width="4.0" x="98.0" y="98.0" width="60.0" height="60.0" stroke="#cf6a51" fill="none" /><rect stroke-width="4.0" x="111.0" y="111.0" width="34.0" height="34.0" stroke="#ee7048" fill="none" /></svg>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <defs>
+  </defs>
+  <g stroke="white" stroke-width="3" transform="translate(400 300) rotate(12)">
+    <rect fill="#15335A" transform="rotate(0)" x="-204" y="-204" width="408" height="408" rx="20.4" ry="20.4"/>
+    <g transform="translate(6 -4) scale(0.69)">
+      <circle fill="#17A798" transform="rotate(6)" cx="0" cy="0" r="204"/>
+      <g transform="translate(6 -4) scale(0.69)">
+        <rect fill="#FFBA58" transform="rotate(12)" x="-204" y="-204" width="408" height="408" rx="20.4" ry="20.4"/>
+        <g transform="translate(6 -4) scale(0.69)">
+          <circle fill="#DB5156" transform="rotate(18)" cx="0" cy="0" r="204"/>
+          <g transform="translate(6 -4) scale(0.69)">
+            <rect fill="#15335A" transform="rotate(24)" x="-204" y="-204" width="408" height="408" rx="20.4" ry="20.4"/>
+            <g transform="translate(6 -4) scale(0.69)">
+              <circle fill="#17A798" transform="rotate(30)" cx="0" cy="0" r="204"/>
+              <g transform="translate(6 -4) scale(0.69)">
+                <rect fill="#FFBA58" transform="rotate(36)" x="-204" y="-204" width="408" height="408" rx="20.4" ry="20.4"/>
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>
