@@ -11,17 +11,23 @@ namespace svg {
 using namespace std;
 using Numbers = vector<double>;
 
-inline string number(double x) {
+inline string number(double x, bool exact=false) {
     ostringstream out;
     out.precision(15);
     out << x;
+    if (!exact) return out.str();
+    double restored;
+    if (istringstream(out.str()) >> restored && restored == x) return out.str();
+    out.str("");
+    out.precision(17);
+    out << x;
     return out.str();
 }
-inline string list(const Numbers& values) {
+inline string list(const Numbers& values, bool exact=false) {
     string result;
     for (double x : values) {
         if (!result.empty()) result += " ";
-        result += number(x);
+        result += number(x,exact);
     }
     return result;
 }
@@ -38,7 +44,7 @@ inline string attr(const string& key, const string& value) {
 }
 inline string attr(const string& key, double x) { return attr(key, number(x)); }
 inline string op(const string& name, const Numbers& args) {
-    return name + "(" + list(args) + ")";
+    return name + "(" + list(args,name=="matrix") + ")";
 }
 
 struct SVGElement {
@@ -55,7 +61,7 @@ protected:
     }
 };
 
-// У листьев дерева нет дочерних указателей, поэтому достаточно копии значения.
+
 template<class T> struct Leaf : SVGElement {
     unique_ptr<SVGElement> clone() const override {
         return make_unique<T>(static_cast<const T&>(*this));
@@ -186,4 +192,4 @@ public:
     }
     SVGDocument build() { return move(doc); }
 };
-} // namespace svg
+}

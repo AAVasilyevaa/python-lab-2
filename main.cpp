@@ -106,7 +106,7 @@ void rectangle(SVGDocumentBuilder& b) {
     double angle=scalar("Угол, градусы",-36000,36000);
     auto shift=readValues("Сдвиг dx dy",2);
     double k=scalar("Масштаб",0.001,1000);
-    // Компенсируем перенос центра, вызванный масштабированием относительно начала.
+
     r->transform=op("translate",shift)+" "+op("rotate",{angle,c[0],c[1]})
         +" "+op("scale",{k})+" "+op("translate",{c[0]*(1/k-1),c[1]*(1/k-1)});
     style(*r);
@@ -120,7 +120,7 @@ void nested(SVGDocumentBuilder& b,double w,double h) {
     double angle=scalar("Общий угол",-36000,36000);
     double r=min(w,h)*0.34;
     unique_ptr<Group> inner;
-    // Собираем дерево от внутренней группы к корню.
+
     for (int i=n-1;i>=0;--i) {
         auto g=make_unique<Group>();
         if (i==0) {
